@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 import http.client
+import importlib.metadata
 import json
 import math
 import random
@@ -16,7 +17,13 @@ import urllib.request
 from dataclasses import dataclass
 from typing import Any, Callable
 
+try:
+    __version__ = importlib.metadata.version("ia-erp-dte")
+except importlib.metadata.PackageNotFoundError:
+    __version__ = "1.0.0"
+
 __all__ = [
+    "__version__",
     "IaErpClient",
     "IaErpApiError",
     "EmitirDTEResult",
@@ -351,7 +358,7 @@ class IaErpClient:
         hdrs = {
             "Authorization": f"Bearer {self._api_key}",
             "Accept": accept,
-            "User-Agent": "ia-erp-dte-python/1.0.0",
+            "User-Agent": f"ia-erp-dte-python/{__version__}",
         }
         if headers:
             hdrs.update(headers)

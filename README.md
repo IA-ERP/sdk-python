@@ -11,7 +11,7 @@ SDK oficial con **cero dependencias externas** (Python 3.10+) para la [API Públ
 ## Instalación
 
 ```bash
-pip install git+https://github.com/IA-ERP/sdk-python.git
+pip install ia-erp-dte
 ```
 
 ## Inicio rápido

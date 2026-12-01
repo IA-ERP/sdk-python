@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,21 +7,31 @@ name = "ia-erp-dte"
 version = "1.0.0"
 description = "SDK oficial de Python (cero dependencias) para la API Pública de DTE de IA ERP (Chile SII)."
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "IA ERP", email = "soporte@ia-erp.cl" }]
 requires-python = ">=3.10"
-keywords = ["ia-erp", "dte", "sii", "chile", "boleta", "factura", "facturacion-electronica"]
+keywords = ["ia-erp", "dte", "sii", "chile", "boleta", "factura", "facturacion-electronica", "webhooks"]
 classifiers = [
-    "License :: OSI Approved :: MIT License",
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
 ]
 
 [project.urls]
-Homepage = "https://docs.ia-erp.cl"
+Homepage = "https://ia-erp.cl"
+Documentation = "https://docs.ia-erp.cl/sdks"
 Repository = "https://github.com/IA-ERP/sdk-python"
+Issues = "https://github.com/IA-ERP/sdk-python/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+ia_erp_dte = ["py.typed"]
